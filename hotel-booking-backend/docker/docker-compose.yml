@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ../
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ../:/app
+    ports:
+      - 8000:8000
+    depends_on:
+      - db
+      - redis
+    environment:
+      - MONGODB_URL=mongodb://db:27017
+      - REDIS_URL=redis://redis:6379/0
+
+  db:
+    image: mongo:latest
+    ports:
+      - 27017:27017
+
+  redis:
+    image: redis:latest
+    ports:
+      - 6379:6379

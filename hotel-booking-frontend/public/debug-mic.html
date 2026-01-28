@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Mic Debugger</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        select {
+            padding: 8px;
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:disabled {
+            background: #ccc;
+        }
+
+        button.stop {
+            background: #dc3545;
+        }
+
+        #volume-meter {
+            width: 100%;
+            height: 30px;
+            background: #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+        }
+
+        #volume-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #ffeb3b, #f44336);
+            transition: width 0.05s ease;
+        }
+
+        #log {
+            background: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #ddd;
+            height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .instruction {
+            background: #e9ecef;
+            padding: 10px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎤 Advanced Microphone Debugger</h1>
+
+    <div class="instruction">
+        <strong>Goal:</strong> Check if your microphone is actually sending audio to the browser.<br>
+        1. Select your microphone.<br>
+        2. Click "Start Test".<br>
+        3. Make noise! If the <strong>Volume Level</strong> bar doesn't move, check your Windows Sound Settings.
+    </div>
+
+    <div class="card">
+        <h2>1. Select Microphone</h2>
+        <select id="audioSource">
+            <option value="">Loading devices...</option>
+        </select>
+        <button id="startBtn" onclick="startTest()">▶️ Start Test</button>
+        <button id="stopBtn" class="stop" onclick="stopTest()" disabled>⏹️ Stop</button>
+    </div>
+
+    <div class="card">
+        <h2>2. Volume Level (Is it hearing you?)</h2>
+        <div id="volume-meter">
+            <div id="volume-bar"></div>
+        </div>
+        <div id="volume-text" style="text-align: center; font-size: 12px; color: #666;">Inactive</div>
+    </div>
+
+    <div class="card">
+        <h2>3. Debug Log</h2>
+        <div id="log"></div>
+    </div>
+
+    <script>
+        let audioContext;
+        let analyser;
+        let microphone;
+        let javascriptNode;
+        let isRunning = false;
+        let currentStream = null;
+
+        // Logger
+        function log(msg, type = 'info') {
+            const div = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : (type === 'success' ? 'green' : 'black');
+            div.innerHTML += `<div style="color:${color}">[${time}] ${msg}</div>`;
+            div.scrollTop = div.scrollHeight;
+        }
+
+        // Initialize Device List
+        async function getDevices() {
+            try {
+                // Request permission first to get labels
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(t => t.stop()); // Stop immediately
+
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const audioInputSelect = document.getElementById('audioSource');
+                audioInputSelect.innerHTML = '';
+
+                const audioInputs = devices.filter(device => device.kind === 'audioinput');
+
+                if (audioInputs.length === 0) {
+                    audioInputSelect.innerHTML = '<option>No microphones found</option>';
+                    log("❌ No microphones found on this system.", 'error');
+                    return;
+                }
+
+                audioInputs.forEach((device) => {
+                    const option = document.createElement('option');
+                    option.value = device.deviceId;
+                    option.text = device.label || `Microphone ${audioInputSelect.length + 1}`;
+                    audioInputSelect.appendChild(option);
+                });
+
+                log(`✅ Found ${audioInputs.length} microphones.`, 'success');
+            } catch (err) {
+                log(`❌ Error listing devices: ${err.name}: ${err.message}`, 'error');
+            }
+        }
+
+        async function startTest() {
+            if (isRunning) return;
+
+            const audioSource = document.getElementById('audioSource').value;
+            const constraints = {
+                audio: { deviceId: audioSource ? { exact: audioSource } : undefined }
+            };
+
+            try {
+                log("Requesting microphone access...", 'info');
+                currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+
+                const track = currentStream.getAudioTracks()[0];
+                log(`✅ Microphone opened: ${track.label}`, 'success');
+
+                // Audio Context for Visualizer
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(currentStream);
+                javascriptNode = audioContext.createScriptProcessor(2048, 1, 1);
+
+                analyser.smoothingTimeConstant = 0.8;
+                analyser.fftSize = 1024;
+
+                microphone.connect(analyser);
+                analyser.connect(javascriptNode);
+                javascriptNode.connect(audioContext.destination);
+
+                javascriptNode.onaudioprocess = function () {
+                    const array = new Uint8Array(analyser.frequencyBinCount);
+                    analyser.getByteFrequencyData(array);
+                    let values = 0;
+                    const length = array.length;
+                    for (let i = 0; i < length; i++) {
+                        values += array[i];
+                    }
+                    const average = values / length;
+
+                    // Update UI
+                    const percentage = Math.min(100, average * 2); // Amplify slightly for visibility
+                    document.getElementById('volume-bar').style.width = percentage + '%';
+                    document.getElementById('volume-text').innerText = `Level: ${Math.round(percentage)}%`;
+
+                    if (percentage > 5 && !document.getElementById('logged-sound')) {
+                        log("🔊 Sound detected! Input is working.", 'success');
+                        const flag = document.createElement('span');
+                        flag.id = 'logged-sound';
+                        document.body.appendChild(flag);
+                    }
+                }
+
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = false;
+                isRunning = true;
+
+                // Also check SpeechRecognition support
+                checkSpeechRecognition();
+
+            } catch (err) {
+                log(`❌ Failed to start: ${err.name}: ${err.message}`, 'error');
+                if (err.name === 'NotAllowedError') {
+                    alert("Blocking access! Please allow microphone info in address bar settings.");
+                }
+            }
+        }
+
+        function stopTest() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+            if (audioContext) {
+                audioContext.close();
+            }
+            if (javascriptNode) {
+                javascriptNode.onaudioprocess = null;
+            }
+
+            document.getElementById('volume-bar').style.width = '0%';
+            document.getElementById('volume-text').innerText = 'Stopped';
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            isRunning = false;
+            log("Stopped test.", 'info');
+        }
+
+        function checkSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                log("ℹ️ Speech Recogntion API is present.", 'info');
+
+                recognition.onstart = () => log("ℹ️ Speech Recogntion Service detected start.", 'info');
+                recognition.onend = () => log("ℹ️ Speech Recogntion Service ended.", 'info');
+                recognition.onerror = (e) => log(`⚠️ Speech Recogntion Error: ${e.error}`, 'error');
+                recognition.onresult = (e) => log(`🗣️ Speech Recogntion Result: ${e.results[0][0].transcript}`, 'success');
+
+                try {
+                    // recognition.start(); // Uncomment to test simultaneously (might conflict on some browsers)
+                } catch (e) { }
+            } else {
+                log("⚠️ Speech Recognition API NOT supported in this browser.", 'error');
+            }
+        }
+
+        // Init
+        getDevices();
+    </script>
+</body>
+
+</html>

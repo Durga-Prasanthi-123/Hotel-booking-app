@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Agent Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status.error {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .status.info {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .mic-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        .listening {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .voice-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .voice-item {
+            padding: 8px;
+            margin: 4px 0;
+            background: #f7fafc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎙️ Voice Agent Demo</h1>
+        <p class="subtitle">Test Text-to-Speech and Speech-to-Text</p>
+
+        <!-- TTS Section -->
+        <div class="section">
+            <h2>🔊 Text-to-Speech (TTS)</h2>
+            <textarea id="ttsText"
+                placeholder="Enter text to speak...">Hello! I am your voice assistant. I can help you with hotel bookings.</textarea>
+            <div class="controls">
+                <button class="btn-primary" onclick="speak()">▶️ Speak</button>
+                <button class="btn-warning" onclick="pause()">⏸️ Pause</button>
+                <button class="btn-success" onclick="resume()">▶️ Resume</button>
+                <button class="btn-danger" onclick="stop()">⏹️ Stop</button>
+            </div>
+            <div id="ttsStatus"></div>
+        </div>
+
+        <!-- STT Section -->
+        <div class="section">
+            <h2>🎤 Speech-to-Text (STT)</h2>
+            <div class="controls">
+                <button class="btn-primary" onclick="startListening()">
+                    <span class="mic-icon" id="micIcon">🎤</span>
+                    Start Listening
+                </button>
+                <button class="btn-danger" onclick="stopListening()">⏹️ Stop</button>
+            </div>
+            <textarea id="sttText" placeholder="Your speech will appear here..." readonly></textarea>
+            <div id="sttStatus"></div>
+        </div>
+
+        <!-- System Info -->
+        <div class="section">
+            <h2>ℹ️ System Information</h2>
+            <div id="systemInfo"></div>
+            <button class="btn-primary" onclick="loadVoices()" style="margin-top: 10px;">🔄 Reload Voices</button>
+            <div class="voice-list" id="voiceList"></div>
+        </div>
+    </div>
+
+    <script>
+        let recognition = null;
+        let isListening = false;
+
+        // Initialize
+        window.onload = function () {
+            checkSupport();
+            loadVoices();
+
+            // Load voices when they become available
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        };
+
+        function checkSupport() {
+            const info = [];
+
+            if ('speechSynthesis' in window) {
+                info.push('✅ Text-to-Speech: Supported');
+            } else {
+                info.push('❌ Text-to-Speech: Not Supported');
+            }
+
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                info.push('✅ Speech-to-Text: Supported');
+            } else {
+                info.push('❌ Speech-to-Text: Not Supported');
+            }
+
+            info.push(`🌐 Browser: ${navigator.userAgent.split(' ').pop()}`);
+
+            document.getElementById('systemInfo').innerHTML = info.join('<br>');
+        }
+
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            const voiceList = document.getElementById('voiceList');
+
+            if (voices.length === 0) {
+                voiceList.innerHTML = '<div class="voice-item">No voices loaded yet. Click "Reload Voices"</div>';
+                return;
+            }
+
+            voiceList.innerHTML = `<strong>${voices.length} voices available:</strong><br>` +
+                voices.map((voice, i) =>
+                    `<div class="voice-item">${i + 1}. ${voice.name} (${voice.lang})</div>`
+                ).join('');
+        }
+
+        // TTS Functions
+        function speak() {
+            const text = document.getElementById('ttsText').value;
+            if (!text.trim()) {
+                showStatus('ttsStatus', 'Please enter some text', 'error');
+                return;
+            }
+
+            speechSynthesis.cancel(); // Stop any ongoing speech
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = speechSynthesis.getVoices();
+
+            // Try to use a natural English voice
+            const preferredVoice = voices.find(v =>
+                v.name.includes('Google') ||
+                v.name.includes('Natural') ||
+                v.lang.startsWith('en')
+            );
+
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+            }
+
+            utterance.onstart = () => {
+                showStatus('ttsStatus', '🔊 Speaking...', 'info');
+            };
+
+            utterance.onend = () => {
+                showStatus('ttsStatus', '✅ Finished speaking', 'success');
+            };
+
+            utterance.onerror = (e) => {
+                showStatus('ttsStatus', `❌ Error: ${e.error}`, 'error');
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        function pause() {
+            if (speechSynthesis.speaking && !speechSynthesis.paused) {
+                speechSynthesis.pause();
+                showStatus('ttsStatus', '⏸️ Paused', 'info');
+            }
+        }
+
+        function resume() {
+            if (speechSynthesis.paused) {
+                speechSynthesis.resume();
+                showStatus('ttsStatus', '▶️ Resumed', 'info');
+            }
+        }
+
+        function stop() {
+            speechSynthesis.cancel();
+            showStatus('ttsStatus', '⏹️ Stopped', 'info');
+        }
+
+        // STT Functions
+        function startListening() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                showStatus('sttStatus', '❌ Speech recognition not supported', 'error');
+                return;
+            }
+
+            if (!recognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => {
+                    isListening = true;
+                    document.getElementById('micIcon').classList.add('listening');
+                    showStatus('sttStatus', '🎤 Listening...', 'info');
+                };
+
+                recognition.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    document.getElementById('sttText').value = transcript;
+                };
+
+                recognition.onerror = (event) => {
+                    showStatus('sttStatus', `❌ Error: ${event.error}`, 'error');
+                    stopListening();
+                };
+
+                recognition.onend = () => {
+                    if (isListening) {
+                        recognition.start(); // Restart if still listening
+                    }
+                };
+            }
+
+            recognition.start();
+        }
+
+        function stopListening() {
+            if (recognition) {
+                isListening = false;
+                recognition.stop();
+                document.getElementById('micIcon').classList.remove('listening');
+                showStatus('sttStatus', '⏹️ Stopped listening', 'info');
+            }
+        }
+
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+        }
+    </script>
+</body>
+
+</html>

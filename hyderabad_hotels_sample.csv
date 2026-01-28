@@ -1,0 +1,51 @@
+hotel_name,city,area,address,phone,price_per_night_inr,rating,star_category,amenities,latitude,longitude,source
+Taj Lodge 1,Hyderabad,Gachibowli,"16 Gachibowli Road, Gachibowli, Hyderabad",+91-9085242216,9524,3.0,2★,Pet Friendly; Restaurant; Free WiFi,17.314899,78.309319,Google-sim
+Regal Metropole 2,Hyderabad,Safilguda,"36 Safilguda Road, Safilguda, Hyderabad",+91-9639591159,24481,3.8,3★,Pet Friendly; Breakfast; Free WiFi; Gym; Airport Shuttle; Spa,17.470125,78.27774,Booking-sim
+Oak Inn 3,Hyderabad,Hitech City,"222 Hitech City Road, Hitech City, Hyderabad",+91-9185498232,13263,4.5,4★,Bar; Parking; Pool,17.786558,78.389267,Booking-sim
+Crown Heights 4,Hyderabad,Film Nagar,"107 Film Nagar Road, Film Nagar, Hyderabad",+91-9860759513,20418,3.0,2★,Business Center; Spa; Breakfast,17.792611,78.627659,Sample Dataset
+Blue Metropole 5,Hyderabad,Kukatpally,"79 Kukatpally Road, Kukatpally, Hyderabad",+91-8992696249,13454,2.9,4★,Business Center; Breakfast; Pool; Gym,17.56707,78.322405,Booking-sim
+Regal Metropole 6,Hyderabad,Safilguda,"90 Safilguda Road, Safilguda, Hyderabad",+91-9218009887,12126,4.5,2★,Free WiFi; Airport Shuttle; Restaurant; Breakfast,17.333094,78.656568,Google-sim
+Aurora Comfort 7,Hyderabad,Somajiguda,"102 Somajiguda Road, Somajiguda, Hyderabad",+91-9253127416,14464,4.6,5★,Breakfast; Gym; Spa; Business Center,17.673507,78.414217,Booking-sim
+Hotel Plaza 8,Hyderabad,Nampally,"145 Nampally Road, Nampally, Hyderabad",+91-9279660644,17671,2.7,2★,Gym; Business Center; Restaurant,17.598205,78.392384,Booking-sim
+Golden Residency 9,Hyderabad,Kukatpally,"138 Kukatpally Road, Kukatpally, Hyderabad",+91-9545502469,23791,4.2,4★,Pool; Breakfast; Restaurant; Gym; Spa,17.301623,78.561046,Booking-sim
+Golden Inn 10,Hyderabad,Secunderabad,"234 Secunderabad Road, Secunderabad, Hyderabad",+91-8240234109,21989,3.2,3★,Airport Shuttle; Gym; Parking; Free WiFi,17.599472,78.444303,Booking-sim
+Regal Residency 11,Hyderabad,Borabanda,"52 Borabanda Road, Borabanda, Hyderabad",+91-9020661135,9392,4.6,2★,Bar; Pool; Parking,17.682917,78.264196,Google-sim
+Golden Garden 12,Hyderabad,Kukatpally,"151 Kukatpally Road, Kukatpally, Hyderabad",+91-8045170732,15365,4.8,3★,Restaurant; Airport Shuttle; Bar; Parking; Free WiFi,17.423953,78.232013,Google-sim
+Heritage Palace 13,Hyderabad,Nampally,"148 Nampally Road, Nampally, Hyderabad",+91-9042419699,1735,2.7,2★,Pool; Free WiFi; Airport Shuttle; Business Center,17.557078,78.339239,Sample Dataset
+Vista Garden 14,Hyderabad,Madhapur,"177 Madhapur Road, Madhapur, Hyderabad",+91-8116331731,20381,3.6,5★,Spa; Pool; Pet Friendly; Restaurant; Gym; Business Center,17.505551,78.631918,Google-sim
+Taj Serviced Apartments 15,Hyderabad,Gachibowli,"233 Gachibowli Road, Gachibowli, Hyderabad",+91-8993486218,12618,4.4,2★,Spa; Business Center; Parking; Bar,17.370091,78.291744,Sample Dataset
+Blue Plaza 16,Hyderabad,Hitech City,"52 Hitech City Road, Hitech City, Hyderabad",+91-8861227458,4708,2.6,2★,Spa; Gym; Restaurant,17.542821,78.306874,Sample Dataset
+Taj Serviced Apartments 17,Hyderabad,Mehdipatnam,"148 Mehdipatnam Road, Mehdipatnam, Hyderabad",+91-9243780192,10190,4.7,5★,Restaurant; Parking; Bar; Gym; Pool,17.448354,78.684355,Google-sim
+Vista Heights 18,Hyderabad,Jubilee Hills,"113 Jubilee Hills Road, Jubilee Hills, Hyderabad",+91-9850742646,3373,2.6,5★,Free WiFi; Parking; Pool; Gym,17.334261,78.23398,Sample Dataset
+Crown Garden 19,Hyderabad,Gachibowli,"90 Gachibowli Road, Gachibowli, Hyderabad",+91-9438225581,9567,3.9,2★,Restaurant; Pet Friendly; Parking,17.458185,78.330383,Google-sim
+Lotus Serviced Apartments 20,Hyderabad,Nampally,"77 Nampally Road, Nampally, Hyderabad",+91-8457745397,5788,4.1,4★,Airport Shuttle; Pool; Free WiFi; Bar; Breakfast; Restaurant,17.798048,78.23663,Google-sim
+Crown Heights 21,Hyderabad,Madhapur,"180 Madhapur Road, Madhapur, Hyderabad",+91-9135891495,3754,4.6,4★,Gym; Bar; Parking; Breakfast; Pet Friendly,17.791927,78.60355,Sample Dataset
+Lotus Metropole 22,Hyderabad,Safilguda,"185 Safilguda Road, Safilguda, Hyderabad",+91-8736329813,4894,4.8,3★,Pool; Business Center; Parking; Gym; Bar,17.440878,78.305315,Sample Dataset
+Golden Comfort 23,Hyderabad,Kukatpally,"77 Kukatpally Road, Kukatpally, Hyderabad",+91-8280933072,9728,4.7,2★,Business Center; Restaurant; Breakfast,17.322043,78.366778,Google-sim
+Vista Comfort 24,Hyderabad,Secunderabad,"120 Secunderabad Road, Secunderabad, Hyderabad",+91-9186538609,19577,4.2,2★,Pool; Gym; Parking,17.318014,78.384608,Sample Dataset
+Taj Lodge 25,Hyderabad,Madhapur,"49 Madhapur Road, Madhapur, Hyderabad",+91-9332860437,13448,4.7,2★,Spa; Business Center; Pool; Airport Shuttle; Restaurant,17.579942,78.637356,Google-sim
+Elite Suites 26,Hyderabad,Nampally,"229 Nampally Road, Nampally, Hyderabad",+91-8821502093,7301,4.6,2★,Airport Shuttle; Restaurant; Spa; Breakfast,17.379599,78.550639,Sample Dataset
+Regal Palace 27,Hyderabad,Shamshabad,"99 Shamshabad Road, Shamshabad, Hyderabad",+91-9660706315,16583,3.3,3★,Free WiFi; Spa; Restaurant; Airport Shuttle,17.439302,78.23471,Booking-sim
+Oak Metropole 28,Hyderabad,Kompally,"211 Kompally Road, Kompally, Hyderabad",+91-8742357410,19070,3.3,2★,Breakfast; Gym; Business Center,17.319129,78.498286,Google-sim
+Oak Garden 29,Hyderabad,Tolichowki,"169 Tolichowki Road, Tolichowki, Hyderabad",+91-9977340354,18258,2.8,3★,Free WiFi; Restaurant; Business Center; Spa; Gym,17.515649,78.674437,Booking-sim
+Aurora Inn 30,Hyderabad,Tolichowki,"241 Tolichowki Road, Tolichowki, Hyderabad",+91-9454529206,11340,3.7,5★,Restaurant; Breakfast; Parking; Gym; Pool,17.510223,78.670182,Google-sim
+Heritage Garden 31,Hyderabad,Secunderabad,"213 Secunderabad Road, Secunderabad, Hyderabad",+91-9097737799,11361,3.5,2★,Breakfast; Spa; Restaurant; Airport Shuttle; Pet Friendly,17.520893,78.537814,Booking-sim
+Aurora Inn 32,Hyderabad,Secunderabad,"131 Secunderabad Road, Secunderabad, Hyderabad",+91-8099243208,10799,3.7,4★,Spa; Breakfast; Business Center,17.703281,78.273677,Sample Dataset
+Elite Inn 33,Hyderabad,Film Nagar,"209 Film Nagar Road, Film Nagar, Hyderabad",+91-9653661590,16423,3.5,3★,Bar; Restaurant; Spa; Gym; Airport Shuttle; Pet Friendly,17.302772,78.575482,Sample Dataset
+Regal Suites 34,Hyderabad,Ameerpet,"203 Ameerpet Road, Ameerpet, Hyderabad",+91-9278724114,24303,3.7,2★,Pool; Bar; Gym; Pet Friendly,17.633789,78.693946,Booking-sim
+Heritage Plaza 35,Hyderabad,Nanakramguda,"134 Nanakramguda Road, Nanakramguda, Hyderabad",+91-9670043996,15483,4.5,5★,Bar; Business Center; Breakfast; Spa,17.719931,78.338656,Google-sim
+Lotus Comfort 36,Hyderabad,Nampally,"64 Nampally Road, Nampally, Hyderabad",+91-8328146801,4038,4.2,3★,Airport Shuttle; Business Center; Parking; Pool; Bar,17.375415,78.391518,Google-sim
+Oak Serviced Apartments 37,Hyderabad,Hitech City,"229 Hitech City Road, Hitech City, Hyderabad",+91-9493624247,12342,3.8,5★,Spa; Restaurant; Pet Friendly,17.752419,78.49204,Sample Dataset
+Oak Comfort 38,Hyderabad,Attapur,"181 Attapur Road, Attapur, Hyderabad",+91-8835064486,1693,4.8,4★,Restaurant; Parking; Pet Friendly; Spa; Bar; Pool,17.436468,78.442821,Booking-sim
+Vista Suites 39,Hyderabad,Mehdipatnam,"107 Mehdipatnam Road, Mehdipatnam, Hyderabad",+91-8107985429,16815,4.7,2★,Pet Friendly; Business Center; Free WiFi; Pool; Airport Shuttle; Spa,17.36785,78.430849,Booking-sim
+Regal Comfort 40,Hyderabad,Tolichowki,"176 Tolichowki Road, Tolichowki, Hyderabad",+91-8751534113,12210,3.3,5★,Restaurant; Breakfast; Pool; Bar; Free WiFi,17.674512,78.226043,Sample Dataset
+Pearl Metropole 41,Hyderabad,Hitech City,"129 Hitech City Road, Hitech City, Hyderabad",+91-9211115441,2819,4.3,3★,Free WiFi; Pet Friendly; Gym; Spa,17.36311,78.534729,Sample Dataset
+Pearl Heights 42,Hyderabad,Kukatpally,"193 Kukatpally Road, Kukatpally, Hyderabad",+91-8805965556,6998,4.0,2★,Breakfast; Pool; Free WiFi; Business Center,17.587898,78.654013,Booking-sim
+Grand Garden 43,Hyderabad,Somajiguda,"146 Somajiguda Road, Somajiguda, Hyderabad",+91-8088195295,24130,4.5,3★,Breakfast; Pet Friendly; Pool,17.698114,78.482966,Booking-sim
+Aurora Heights 44,Hyderabad,Ameerpet,"191 Ameerpet Road, Ameerpet, Hyderabad",+91-9914642756,3759,3.7,4★,Restaurant; Bar; Pool,17.516762,78.381094,Booking-sim
+Oak Suites 45,Hyderabad,Madhapur,"72 Madhapur Road, Madhapur, Hyderabad",+91-9893288559,18596,4.8,4★,Bar; Restaurant; Breakfast; Airport Shuttle; Pet Friendly; Pool,17.715366,78.243331,Booking-sim
+Heritage Garden 46,Hyderabad,Nanakramguda,"152 Nanakramguda Road, Nanakramguda, Hyderabad",+91-9505780637,23395,3.4,2★,Airport Shuttle; Gym; Bar; Spa; Pet Friendly; Restaurant,17.470169,78.64016,Booking-sim
+Golden Palace 47,Hyderabad,Banjara Hills,"88 Banjara Hills Road, Banjara Hills, Hyderabad",+91-9485601606,4305,3.1,5★,Parking; Spa; Bar; Business Center; Pet Friendly; Free WiFi,17.346527,78.310798,Sample Dataset
+Palm Comfort 48,Hyderabad,Attapur,"200 Attapur Road, Attapur, Hyderabad",+91-8677634051,19636,3.8,5★,Airport Shuttle; Bar; Breakfast; Parking; Gym,17.415269,78.560642,Sample Dataset
+Pearl Suites 49,Hyderabad,Safilguda,"13 Safilguda Road, Safilguda, Hyderabad",+91-8385347785,7776,3.0,5★,Pet Friendly; Parking; Breakfast; Pool; Restaurant,17.397059,78.313742,Booking-sim
+Hotel Lodge 50,Hyderabad,Safilguda,"57 Safilguda Road, Safilguda, Hyderabad",+91-8945899551,2991,4.8,4★,Business Center; Bar; Pool; Free WiFi,17.587032,78.434698,Booking-sim

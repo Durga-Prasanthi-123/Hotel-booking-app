@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microphone Test</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 50px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Microphone Test Page</h1>
+    <p>Click the button below to test your microphone.</p>
+
+    <button id="btn" onclick="toggleMic()">🎤 Start Listening</button>
+
+    <div id="status">Status: Ready</div>
+    <div id="output">Transcript will appear here...</div>
+
+    <script>
+        const btn = document.getElementById('btn');
+        const status = document.getElementById('status');
+        const output = document.getElementById('output');
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        let isListening = false;
+
+        if (!SpeechRecognition) {
+            status.innerHTML = "<span class='error'>❌ Your browser does not support Speech Recognition. Try Chrome.</span>";
+            btn.disabled = true;
+        } else {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                status.textContent = "Status: 🔴 Listening... Speak now!";
+                btn.textContent = "🛑 Stop Listening";
+                isListening = true;
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                output.textContent = "You said: " + transcript;
+                status.textContent = "Status: ✅ Success! Heard you.";
+            };
+
+            recognition.onerror = (event) => {
+                status.innerHTML = "<span class='error'>❌ Error: " + event.error + "</span>";
+                isListening = false;
+                btn.textContent = "🎤 Start Listening";
+            };
+
+            recognition.onend = () => {
+                if (isListening) { // If it stopped naturally
+                    status.textContent += " (Stopped)";
+                    btn.textContent = "🎤 Start Listening";
+                    isListening = false;
+                }
+            };
+        }
+
+        function toggleMic() {
+            if (!recognition) return;
+
+            if (isListening) {
+                recognition.stop();
+                status.textContent = "Status: Stopping...";
+            } else {
+                status.textContent = "Status: Starting...";
+                output.textContent = "Listening...";
+                try {
+                    recognition.start();
+                } catch (e) {
+                    status.innerHTML = "<span class='error'>❌ Start Error: " + e.message + "</span>";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
